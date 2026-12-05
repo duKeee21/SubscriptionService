@@ -1,7 +1,10 @@
 package com.ykul.subscriptionservice.entity;
 
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.Getter;
@@ -18,6 +21,8 @@ import java.time.LocalDateTime;
 public class Subscription {
     @Id
     private String login;
-    private String type;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "type", nullable = false)
+    private SubscriptionType type;
     private LocalDateTime expiresAt;
 }

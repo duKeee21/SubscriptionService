@@ -1,6 +1,7 @@
 package com.ykul.subscriptionservice.scheduler;
 
 import com.ykul.subscriptionservice.entity.Subscription;
+import com.ykul.subscriptionservice.entity.SubscriptionType;
 import com.ykul.subscriptionservice.repository.SubscriptionRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -24,9 +25,9 @@ public class SubscriptionScheduler {
     @Transactional
     public void expireSubscriptions() {
         List<Subscription> expired =
-                repository.findByTypeAndExpiresAtBefore("PAID", LocalDateTime.now());
+                repository.findByTypeAndExpiresAtBefore(SubscriptionType.PAID, LocalDateTime.now());
         for (Subscription sub : expired) {
-            sub.setType("FREE");
+            sub.setType(SubscriptionType.FREE);
             repository.save(sub);
             kafkaTemplate.send("subscription-expired", sub.getLogin());
         }
