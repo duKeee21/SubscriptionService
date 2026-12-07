@@ -1,0 +1,22 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-add-id-to-subscriptions
+      author: serj
+      changes:
+        - dropPrimaryKey:
+            tableName: subscriptions
+            constraintName: subscriptions_pkey
+        - addColumn:
+            tableName: subscriptions
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+        - addUniqueConstraint:
+            tableName: subscriptions
+            columnNames: login
+            constraintName: uk_subscriptions_login
